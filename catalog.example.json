@@ -1,0 +1,32 @@
+[
+  {
+    "id": "relay-dotnet-web",
+    "repository": "BrettOJ/three-tier-legacy-application-samples",
+    "directory": "dotnet/web"
+  },
+  {
+    "id": "relay-dotnet-app",
+    "repository": "BrettOJ/three-tier-legacy-application-samples",
+    "directory": "dotnet/app"
+  },
+  {
+    "id": "relay-java-web",
+    "repository": "BrettOJ/three-tier-legacy-application-samples",
+    "directory": "java/web"
+  },
+  {
+    "id": "relay-java-app",
+    "repository": "BrettOJ/three-tier-legacy-application-samples",
+    "directory": "java/app"
+  },
+  {
+    "id": "relay-python-web",
+    "repository": "BrettOJ/three-tier-legacy-application-samples",
+    "directory": "python/web"
+  },
+  {
+    "id": "relay-python-app",
+    "repository": "BrettOJ/three-tier-legacy-application-samples",
+    "directory": "python/app"
+  }
+]
