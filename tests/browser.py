@@ -17,6 +17,7 @@ with sync_playwright() as playwright:
     page.get_by_role("button", name="Create order").click()
     row = page.locator("tbody tr").filter(has_text="Calibrate lobby sensor")
     expect(row).to_contain_text("New")
+    expect(row).to_contain_text("High")
     row.locator(".advance").click()
     expect(row).to_contain_text("In progress")
     page.locator('[data-filter="Completed"]').click()

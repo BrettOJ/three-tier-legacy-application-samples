@@ -62,6 +62,7 @@ dialog { padding: 26px; width: min(440px, 94vw); overflow-y: auto; color: inheri
 dialog::backdrop { background: #0d1f3b75 }
 h2 { letter-spacing: -.03em }
 form label { display: block; font-weight: 600; font-size: .94rem; margin: 16px 0 }
+form label[for=priority] { margin-bottom: 0 }
 form input, form select { width: 100%; margin-top: 6px; font-weight: 400 }
 .actions { justify-content: flex-end; margin-top: 25px }
 p { background: #dcf4ed; color: #185949; padding: 10px 16px; border-radius: 7px }

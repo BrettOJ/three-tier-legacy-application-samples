@@ -6,6 +6,7 @@ from psycopg.rows import dict_row
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 8192
+# Open one PostgreSQL connection per request, scoped to its transaction.
 DB = dict(host=os.environ["DB_HOST"], port=int(os.getenv("DB_PORT", "5432")),
           dbname=os.environ["DB_NAME"], user=os.environ["DB_USER"],
           password=os.environ["DB_PASSWORD"], connect_timeout=2,
