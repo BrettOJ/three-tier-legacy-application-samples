@@ -65,14 +65,15 @@ jobs:
       publish: false
 
   images:
-    name: Generated images / ${{ matrix.stack }}
+    name: Generated images / ${{ matrix.stack }} / ${{ matrix.runner }}
     needs: preview
-    runs-on: ubuntu-24.04
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
         stack: [dotnet, java, python]
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:

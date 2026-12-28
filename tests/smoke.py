@@ -37,6 +37,8 @@ def check_html():
 def initial():
     assert len(orders()) == 7
     assert "Main lobby" in call(web + "/")
+    assert "function render()" in call(web + "/assets/desk.js")
+    assert ".priority" in call(web + "/assets/desk.css")
     for url in (web, api):
         for changes in ({"title": "  "}, {"title": "x" * 121}, {"location": " "},
                         {"priority": "Unknown"}, {"title": 42}):
