@@ -1,0 +1,17 @@
+{
+  "name": "relay-python-web",
+  "type": "source",
+  "reviewed": false,
+  "port": 8080,
+  "healthPath": "/ready",
+  "platforms": [
+    "linux/amd64",
+    "linux/arm64"
+  ],
+  "command": [
+    "gunicorn",
+    "--config",
+    "gunicorn.conf.py",
+    "app:app"
+  ]
+}

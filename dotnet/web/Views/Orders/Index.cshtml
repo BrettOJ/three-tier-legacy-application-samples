@@ -1,0 +1,86 @@
+@model Order[]
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work orders · Relay .NET 10</title>
+  <link rel="stylesheet" href="/assets/desk.css">
+  <script src="/assets/desk.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true">
+        <path fill="#71e3ce" d="M2 8 16 1l14 7-7 3.5L16 8l-7 3.5zM2 23l7-3.5 7 3.5 7-3.5 7 3.5-14 7z"/>
+        <path fill="#fff" d="m2 15.5 14-7 14 7-14 7z"/>
+      </svg>
+      <strong>Relay</strong><span class="area">Facilities desk</span>
+      <span class="runtime">.NET 10</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading">
+      <h1>Work orders</h1>
+      <button class="primary" id="open" aria-haspopup="dialog"><span aria-hidden="true">＋</span> New order</button>
+    </div>
+    <noscript>Enable JavaScript to filter and update orders.</noscript>
+    <div class="tools">
+      <div class="tabs" role="group" aria-label="Filter by status">
+        <button data-filter="" aria-pressed="true">All <b></b></button>
+        <button data-filter="New" aria-pressed="false">New <b></b></button>
+        <button data-filter="In progress" aria-pressed="false">In progress <b></b></button>
+        <button data-filter="Completed" aria-pressed="false">Completed <b></b></button>
+      </div>
+      <label class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+        </svg>
+        <input type="search" id="search" placeholder="Search orders" aria-label="Search orders by number, title or location">
+      </label>
+    </div>
+    <p id="notice" role="status" hidden></p>
+    <section aria-label="Work order list">
+      <table>
+        <thead>
+          <tr><th>Order</th><th>Task</th><th>Location</th><th>Priority</th><th>Status</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          @foreach (var order in Model)
+          {
+          <tr data-id="@order.Id" data-version="@order.Version" data-status="@order.Status" data-priority="@order.Priority">
+            <td class="number">#<span>@order.Id</span></td>
+            <td class="title"><span>@order.Title</span></td>
+            <td class="place"><span>@order.Location</span></td>
+            <td class="priority"><i aria-hidden="true"></i><span>@order.Priority</span></td>
+            <td class="state"><span>@order.Status</span></td>
+            <td class="control"><button class="advance" type="button" hidden></button></td>
+          </tr>
+          }
+        </tbody>
+      </table>
+      <div id="empty" hidden>No matching orders. <button id="clear">Clear filters</button></div>
+      <footer>
+        <span id="count" aria-live="polite"></span>
+        <button id="previous">Previous</button><button id="next">Next</button>
+      </footer>
+    </section>
+  </main>
+  <dialog aria-labelledby="form-title">
+    <form id="create" method="post" action="/orders">
+      <h2 id="form-title">New work order</h2>
+      <label>Task<input name="title" required minlength="3" maxlength="120" placeholder="What needs fixing?" autofocus></label>
+      <label>Location<input name="location" required maxlength="60" placeholder="Building, floor or room"></label>
+      <label for="priority">Priority</label>
+      <select name="priority" id="priority">
+        <option>Low</option><option selected>Medium</option><option>High</option>
+      </select>
+      <p id="error" role="alert" hidden></p>
+      <div class="actions">
+        <button type="button" id="cancel">Cancel</button>
+        <button class="primary" type="submit">Create order</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "relay-java-web",
+  "type": "source",
+  "reviewed": false,
+  "port": 8080,
+  "healthPath": "/ready",
+  "platforms": [
+    "linux/amd64",
+    "linux/arm64"
+  ]
+}

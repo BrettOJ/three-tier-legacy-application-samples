@@ -1,0 +1,11 @@
+{
+  "name": "relay-dotnet-app",
+  "type": "source",
+  "reviewed": false,
+  "port": 8081,
+  "healthPath": "/ready",
+  "platforms": [
+    "linux/amd64",
+    "linux/arm64"
+  ]
+}
